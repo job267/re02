@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>助农兴农 - 连接城乡，共促发展</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2E7D32',    // 主绿色 - 代表农业与生机
+            secondary: '#E65100',  // 辅助色 - 代表土地与温暖
+            neutral: {
+              100: '#F5F5F5',
+              200: '#EEEEEE',
+              300: '#E0E0E0',
+              800: '#424242',
+              900: '#212121'
+            }
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+      }
+      .transition-transform {
+        transition-property: transform;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 300ms;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-neutral-100 text-neutral-800 overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="flex items-center space-x-2">
+        <i class="fa fa-leaf text-2xl text-primary"></i>
+        <span class="text-xl font-bold text-white text-shadow">助农兴农</span>
+      </a>
+
+      <!-- 桌面导航 -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="text-white hover:text-secondary transition-colors">首页</a>
+        <a href="#products" class="text-white hover:text-secondary transition-colors">特色产品</a>
+        <a href="#projects" class="text-white hover:text-secondary transition-colors">助农项目</a>
+        <a href="#cases" class="text-white hover:text-secondary transition-colors">成功案例</a>
+        <a href="#order" class="text-white hover:text-secondary transition-colors">订购方式</a>
+        <a href="buy.html" class="bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-full transition-all hover:shadow-lg">
+          立即支持
+        </a>
+      </nav>
+
+      <!-- 移动端菜单按钮 -->
+      <button id="menu-toggle" class="md:hidden text-white text-2xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 invisible">
+      <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <a href="#home" class="text-neutral-800 hover:text-primary py-2 border-b border-neutral-200">首页</a>
+        <a href="#products" class="text-neutral-800 hover:text-primary py-2 border-b border-neutral-200">特色产品</a>
+        <a href="#projects" class="text-neutral-800 hover:text-primary py-2 border-b border-neutral-200">助农项目</a>
+        <a href="#cases" class="text-neutral-800 hover:text-primary py-2 border-b border-neutral-200">成功案例</a>
+        <a href="#order" class="text-neutral-800 hover:text-primary py-2 border-b border-neutral-200">订购方式</a>
+        <button class="bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-full transition-all">
+          立即支持
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://picsum.photos/id/133/1920/1080" alt="乡村农田风光" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-neutral-900/50"></div>
+    </div>
+
+    <div class="container mx-auto px-4 z-10 text-center">
+      <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white mb-6 leading-tight text-shadow-lg animate-fade-in">
+        助力乡村振兴<br>共筑美好未来
+      </h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-10 max-w-3xl mx-auto text-shadow">
+        连接城市与乡村，让优质农产品走出大山，帮助农民增收致富，共建美丽乡村
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#products" class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full text-lg font-medium transition-all hover:shadow-xl transform hover:-translate-y-1">
+          浏览农产品
+        </a>
+        <a href="#projects" class="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border border-white/30 px-8 py-4 rounded-full text-lg font-medium transition-all hover:shadow-xl transform hover:-translate-y-1">
+          了解助农项目
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+      <a href="#stats" class="flex flex-col items-center">
+        <span class="mb-2">向下滚动</span>
+        <i class="fa fa-chevron-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 数据统计 -->
+  <section id="stats" class="py-16 bg-primary text-white">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="p-6">
+          <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="1200">1006</div>
+          <p class="text-white/80">合作农户(户)</p>
+        </div>
+        <div class="p-6">
+          <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="35">10</div>
+          <p class="text-white/80">助农项目(个)</p>
+        </div>
+        <div class="p-6">
+          <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="85">60</div>
+          <p class="text-white/80">特色产品(种)</p>
+        </div>
+        <div class="p-6">
+          <div class="text-4xl md:text-5xl font-bold mb-2 counter" data-target="520">1000</div>
+          <p class="text-white/80">增收农户(户)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色产品 -->
+  <section id="products" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-neutral-900 mb-4">特色农产品</h2>
+        <p class="text-neutral-600 max-w-2xl mx-auto text-lg">来自全国各地乡村的优质农产品，绿色天然，助农增收</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 产品卡片 1 -->
+        <div class="bg-neutral-100 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+          <div class="relative h-64 overflow-hidden">
+            <img src="../picture/img01.png" alt="有机大米" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute top-4 left-4 bg-secondary text-white text-sm font-semibold px-3 py-1 rounded-full">
+              热销
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-semibold">东北有机大米</h3>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="ml-1 text-neutral-600">4.8</span>
+              </div>
+            </div>
+            <p class="text-neutral-600 mb-4">来自黑土地的滋养，自然生长，无农药残留，口感香糯</p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-bold text-xl">¥68.00</span>
+              <button class="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-full transition-colors">
+                <i class="fa fa-shopping-cart mr-1"></i> 加入购物车
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 产品卡片 2 -->
+        <div class="bg-neutral-100 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+          <div class="relative h-64 overflow-hidden">
+            <img src="../picture/img03.png" alt="生态苹果" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute top-4 left-4 bg-primary text-white text-sm font-semibold px-3 py-1 rounded-full">
+              新品
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-semibold">山东红富士苹果</h3>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="ml-1 text-neutral-600">4.9</span>
+              </div>
+            </div>
+            <p class="text-neutral-600 mb-4">自然成熟，日照充足，果香浓郁，甜脆多汁</p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-bold text-xl">¥88.00</span>
+              <button class="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-full transition-colors">
+                <i class="fa fa-shopping-cart mr-1"></i> 加入购物车
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 产品卡片 3 -->
+        <div class="bg-neutral-100 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/id/1080/600/400" alt="丹东九九草莓" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-semibold">丹东九九草莓</h3>
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="ml-1 text-neutral-600">4.7</span>
+              </div>
+            </div>
+            <p class="text-neutral-600 mb-4">天然无农药,手工采摘</p>
+            <div class="flex justify-between items-center">
+              <span class="text-primary font-bold text-xl">¥28.00</span>
+              <button class="bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-full transition-colors">
+                <i class="fa fa-shopping-cart mr-1"></i> 加入购物车
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="buy.html" class="inline-flex items-center text-primary font-medium hover:underline">
+          查看更多产品 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 助农项目 -->
+  <section id="projects" class="py-20 bg-neutral-100">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-neutral-900 mb-4">我们的助农项目</h2>
+        <p class="text-neutral-600 max-w-2xl mx-auto text-lg">通过多样化的项目支持，帮助农民提升技能，拓宽销售渠道</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1">
+          <div class="space-y-8">
+            <!-- 项目 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-truck text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">农产品物流支持</h3>
+                  <p class="text-neutral-600">建立冷链物流体系，解决农产品运输难题，确保新鲜送达</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 项目 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-laptop text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">电商技能培训</h3>
+                  <p class="text-neutral-600">为农民提供电商运营培训，帮助他们直接对接市场，减少中间环节</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 项目 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-certificate text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">品质认证扶持</h3>
+                  <p class="text-neutral-600">协助农户获得有机认证、绿色食品认证，提升产品附加值</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 md:order-2 relative">
+          <img src="../picture/img04.png" alt="助农项目" class="w-full h-auto rounded-xl shadow-xl">
+          <div class="absolute -bottom-6 -left-6 bg-secondary text-white p-4 rounded-lg shadow-lg hidden md:block">
+            <p class="font-semibold">已帮助</p>
+            <p class="text-2xl font-bold">35个村庄</p>
+            <p class="text-sm opacity-80">实现经济增收</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成功案例 -->
+  <section id="cases" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-neutral-900 mb-4">助农成功案例</h2>
+        <p class="text-neutral-600 max-w-2xl mx-auto text-lg">这些故事见证了我们与农民共同成长的历程</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- 案例 1 -->
+        <div class="bg-neutral-100 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col md:flex-row">
+          <div class="md:w-2/5">
+            <img src="../picture/img05.png" alt="苹果合作社案例" class="w-full h-full object-cover">
+          </div>
+          <div class="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
+            <span class="text-primary font-medium mb-2">陕西苹果合作社</span>
+            <h3 class="text-xl font-bold mb-3">从滞销到畅销的转变</h3>
+            <p class="text-neutral-600 mb-4">通过电商培训和品牌建设，帮助当地苹果合作社将产品销往全国，年销售额增长300%，带动50户农民年均增收2万元。</p>
+            <div class="mt-auto">
+              <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                查看详情 <i class="fa fa-angle-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 案例 2 -->
+        <div class="bg-neutral-100 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all flex flex-col md:flex-row">
+          <div class="md:w-2/5">
+            <img src="../picture/img06.png" alt="茶叶合作社案例" class="w-full h-full object-cover">
+          </div>
+          <div class="md:w-3/5 p-6 md:p-8 flex flex-col justify-center">
+            <span class="text-primary font-medium mb-2">云南茶叶合作社</span>
+            <h3 class="text-xl font-bold mb-3">传统工艺的现代化之路</h3>
+            <p class="text-neutral-600 mb-4">帮助茶农改进生产工艺，获得有机认证，通过定制化包装和故事营销，茶叶价格提升50%，合作社年收入增加120万元。</p>
+            <div class="mt-auto">
+              <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                查看详情 <i class="fa fa-angle-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据图表 -->
+      <div class="mt-16 bg-neutral-100 p-6 rounded-xl shadow-md">
+        <h3 class="text-xl font-bold mb-6 text-center">助农成效数据</h3>
+        <div class="h-80">
+          <canvas id="impactChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订购方式 -->
+  <section id="order" class="py-20 bg-primary/5">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-neutral-900 mb-4">多种订购方式</h2>
+        <p class="text-neutral-600 max-w-2xl mx-auto text-lg">便捷的采购渠道，让您轻松购买优质农产品，同时支持农民发展</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 方式 1 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all text-center">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fa fa-shopping-bag text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">线上商城</h3>
+          <p class="text-neutral-600 mb-6">访问我们的官方商城，浏览全部产品，支持全国配送</p>
+          <a href="buy.html" class="inline-block bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full transition-colors">
+            访问商城
+          </a>
+        </div>
+
+        <!-- 方式 2 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all text-center">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fa fa-mobile text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">电话订购</h3>
+          <p class="text-neutral-600 mb-6">拨打我们的订购热线，专业客服为您提供一对一服务</p>
+          <a  class="inline-block bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full transition-colors">
+            400-123-4567
+          </a>
+        </div>
+
+        <!-- 方式 3 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all text-center">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fa fa-users text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">批量采购</h3>
+          <p class="text-neutral-600 mb-6">企业单位福利采购，定制化礼盒，量大从优</p>
+          <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full transition-colors">
+            联系采购
+          </a>
+        </div>
+      </div>
+
+      <!-- 订阅区域 -->
+      <div class="mt-16 bg-primary text-white p-10 rounded-xl shadow-lg">
+        <div class="max-w-3xl mx-auto text-center">
+          <h3 class="text-2xl font-bold mb-4">订阅助农资讯</h3>
+          <p class="mb-6 opacity-90">获取最新的农产品信息、助农活动和优惠福利</p>
+          <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+            <input type="email" placeholder="请输入您的邮箱地址" class="flex-1 px-4 py-3 rounded-full text-neutral-800 focus:outline-none focus:ring-2 focus:ring-white">
+            <button type="submit" class="bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-full transition-colors whitespace-nowrap">
+              立即订阅
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-900 text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <i class="fa fa-leaf text-2xl text-primary"></i>
+            <span class="text-xl font-bold">助农兴农</span>
+          </div>
+          <p class="text-neutral-400 mb-6">我们致力于连接城乡，助力乡村振兴，让每一份付出都有回报。</p>
+          <div class="flex space-x-4">
+            <a href="#" class="bg-neutral-800 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="bg-neutral-800 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="bg-neutral-800 hover:bg-primary w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-neutral-400 hover:text-white transition-colors">首页</a></li>
+            <li><a href="#products" class="text-neutral-400 hover:text-white transition-colors">特色产品</a></li>
+            <li><a href="#projects" class="text-neutral-400 hover:text-white transition-colors">助农项目</a></li>
+            <li><a href="#cases" class="text-neutral-400 hover:text-white transition-colors">成功案例</a></li>
+            <li><a href="#order" class="text-neutral-400 hover:text-white transition-colors">订购方式</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+              <span class="text-neutral-400">辽宁省沈阳市浑南区创新路195号</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone text-primary mr-3"></i>
+              <span class="text-neutral-400">400-123-4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope text-primary mr-3"></i>
+              <span class="text-neutral-400">123456789@qq.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-6">微信公众号</h4>
+          <div class="bg-white p-2 inline-block rounded-md">
+            <img src="../picture/img07.png" alt="微信公众号二维码" class="w-32 h-32">
+          </div>
+          <p class="text-neutral-400 mt-3 text-sm">扫码关注获取更多资讯</p>
+        </div>
+      </div>
+
+      <div class="border-t border-neutral-800 pt-8 text-center text-neutral-500 text-sm">
+        <p>© 2023 助农兴农公益平台 版权所有 | 京ICP备12345678号</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-white', 'shadow-md');
+        navbar.classList.remove('bg-transparent');
+        document.querySelectorAll('#navbar a:not(.bg-secondary)').forEach(link => {
+          link.classList.remove('text-white');
+          link.classList.add('text-neutral-800');
+        });
+
+        backToTop.classList.remove('translate-y-20', 'opacity-0');
+        backToTop.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        navbar.classList.remove('bg-white', 'shadow-md');
+        navbar.classList.add('bg-transparent');
+        document.querySelectorAll('#navbar a:not(.bg-secondary)').forEach(link => {
+          link.classList.add('text-white');
+          link.classList.remove('text-neutral-800');
+        });
+
+        backToTop.classList.add('translate-y-20', 'opacity-0');
+        backToTop.classList.remove('translate-y-0', 'opacity-100');
+      }
+    });
+
+    // 移动端菜单
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', function() {
+      if (mobileMenu.classList.contains('invisible')) {
+        mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'invisible');
+        mobileMenu.classList.add('translate-y-0', 'opacity-100', 'visible');
+        menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+      } else {
+        mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'invisible');
+        mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'visible');
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      }
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        // 关闭移动菜单
+        if (!mobileMenu.classList.contains('invisible')) {
+          mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'invisible');
+          mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'visible');
+          menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+        }
+
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // 回到顶部
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // 数字计数动画
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const increment = target / speed;
+
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(() => {
+              counter.innerText = Math.ceil(count + increment);
+            }, 1);
+          } else {
+            counter.innerText = target;
+            observer.unobserve(counter);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => {
+      observer.observe(counter);
+    });
+
+    // 成效图表
+    const ctx = document.getElementById('impactChart').getContext('2d');
+    const impactChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [
+          {
+            label: '合作农户数',
+            data: [120, 280, 450, 680, 950, 1200],
+            borderColor: '#2E7D32',
+            backgroundColor: 'rgba(46, 125, 50, 0.1)',
+            tension: 0.3,
+            fill: true
+          },
+          {
+            label: '年销售额(万元)',
+            data: [350, 820, 1560, 2350, 3280, 4520],
+            borderColor: '#E65100',
+            backgroundColor: 'rgba(230, 81, 0, 0.1)',
+            tension: 0.3,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
